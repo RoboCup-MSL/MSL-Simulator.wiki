@@ -38,6 +38,8 @@ Here's a summary of the most important conclusions:
   * The RefBox2015 application should be able to receive commands from an automatic referee application
   * This automatic referee is able to communicate also with the Gazebo server: has access to groundtruth information and is able to reposition robots and the ball on the field.
 
+***
+
 # Task Distribution
 
 A list of tasks has been devised to turn this simulator into a reality:
@@ -72,10 +74,12 @@ A list of tasks has been devised to turn this simulator into a reality:
   * Provide a tutorial for teams to create images
 * [Docker] Provide a docker image per team - **ALL TEAMS**
 
-# Future Work
+## Future Work
 
 * [Client] Instead of using gazebo client, use a custom visualization tool
 * [Server] Add sync mode to enable remote and speed-up matches
+
+***
 
 # Milestones
 
@@ -83,6 +87,8 @@ A list of tasks has been devised to turn this simulator into a reality:
 * **1 January** - Deadline for reviewing process.
 * **7 January** - Documentation is ready! Architecture is settled.
 * **24 April** - Simulator Working. First simulated matches in RoboCup Portuguese Open 2018.
+
+***
 
 # Useful Links
 
