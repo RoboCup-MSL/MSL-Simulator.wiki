@@ -40,7 +40,49 @@ Here's a summary of the most important conclusions:
 
 # Task Distribution
 
-A list of tasks has been devised
+A list of tasks has been devised to turn this simulator into a reality:
+
+* Initial Documentation - **FALCONS**
+  * Overall architecture
+  * Sequence diagrams
+
+* Documentation - **ALL TEAMS**
+  * Keep it in mind for all tasks below
+
+* [Referee] RefBox API verification - **FALCONS**
+  * Check if it’s implemented, working locally...?
+  * Check 2 local Clients
+
+* [Server] Define the Server interface - **VDL**
+  * Messages (attributes per message), Serialization (ProtoBuf), Transport (TCP/IP)
+
+* [Gazebo] Adapt/Spoon GroSim - **CNC**, **NuBot**
+  * Strip ROS / start with gazebo and import changes on GroSim ??
+
+* [Gazebo] Create default models: - **NuBot**, **CNC**
+  * TRIANGULAR, SQUARE, CIRCULAR, KEEPER
+  * Not only visual model
+  * Model sends intention of interaction with the ball, a broker on the server decides
+
+* [Server/Gazebo] Create the interface with clients on the server side - **CAMBADA**, **VDL**
+* [Client] Create a sample client (use defined messages to communicate with the server) - **CAMBADA**, **VDL**
+* [Referee] Create the automatic referee (arbiter) + interaction with server - **TUE**, **FALCONS**
+* [Docker] Dockerize the Server (use 16.04) - **TUE**
+  * Use scripts to install dependencies and avoid having huge images
+  * Provide a tutorial for teams to create images
+* [Docker] Provide a docker image per team - **ALL TEAMS**
+
+# Future Work
+
+* [Client] Instead of using gazebo client, use a custom visualization tool
+* [Server] Add sync mode to enable remote and speed-up matches
+
+# Milestones
+
+* **25 December** - Draft documentation ready to start the reviewing stage. All teams are encouraged to read the documentation and provide feedback.
+* **1 January** - Deadline for reviewing process.
+* **7 January** - Documentation is ready! Architecture is settled.
+* **24 April** - Simulator Working. First simulated matches in RoboCup Portuguese Open 2018.
 
 # Useful Links
 
