@@ -10,6 +10,8 @@ Here's a summary of the most important conclusions:
   * The general feeling of the other teams was that the Gazebo was the preferred simulation engine to use, but would like to drop the ROS dependency. So, the GroSim has been selected as a baseline starting point for the MSL Simulator. The idea is to strip ROS out of their simulator.
   * Additionally, the ball possession and scrum broker algorithms must be enhanced with respect to the current GroSim approach.
   * Because this is a bigger project and we will deviate quite a bit from the GroSim, instead of forking we decided to copy the simulator code and include it in a subfolder of this project.
+* **Noise Simulation**
+* **Different Robot Models**
 * **Sync/Realtime Simulation**
   * A realtime simulation is the simplest one to develop - server sends the groundtruth to the client and the client replies with their outputs as fast as they can.
   * A sync'ed simulation essentially pauses simulation waiting for the client to respond
@@ -18,16 +20,20 @@ Here's a summary of the most important conclusions:
     * Speed-up simulation (a simulated match could potentially take less time than real matches)
   * Most teams are using system time internally in their agents. This makes it impossible to take advantage of speed-up simulation.
   * We settled that for now, we are not yet interested in remote and speed-up simulations, so we defined to have a real-time simulator working first.
-* **Interface Layer**
-  * Server communicates with clients
-  * There are multiple types of clients (Team Client - 2 max, Referee Client - 1 max, Visualization Client - infinite)
-* **Communication Channel**
+* **Interface And Communications**
+  * Server-Client paradigm - The simulator act as a server and communicates with several clients
+  * Types of clients: Team Client - 2 max, Referee Client - 1 max, Visualization Client - infinite
+  * Will use ProtoBuf for messages between server and client, since Gazebo already uses ProtoBuf internally
+  * A TCP/IP link has been chosen to scale in the future to remote and sync'ed simulations
+  * Single TCP port for all communications
 * **Sim Referee**
-
+  * In a first stage, the idea is to reuse the current official Referee Box application - the RefBox2015
+  * The RefBox2015 application should be able to receive commands from an automatic referee application
+  * This automatic referee is able to communicate also with the Gazebo server: has access to groundtruth information and is able to reposition robots and the ball on the field.
 
 # Task Distribution
 
-
+A list of tasks has been devised
 
 # Useful Links
 
