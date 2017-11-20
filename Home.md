@@ -69,7 +69,7 @@ A list of tasks has been devised to turn this simulator into a reality:
 * [Server/Gazebo] Create the interface with clients on the server side - **CAMBADA**, **VDL**
 * [Client] Create a sample client (use defined messages to communicate with the server) - **CAMBADA**, **VDL**
 * [Referee] Create the automatic referee (arbiter) + interaction with server - **TUE**, **FALCONS**
-* [Docker] Dockerize the Server (use 16.04) - **TUE**
+* [Docker] Dockerize the Server (use Ubuntu 16.04) - **TUE**
   * Use scripts to install dependencies and avoid having huge images
   * Provide a tutorial for teams to create images
 * [Docker] Provide a docker image per team - **ALL TEAMS**
