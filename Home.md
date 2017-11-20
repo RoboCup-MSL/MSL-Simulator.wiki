@@ -10,8 +10,6 @@ Here's a summary of the most important conclusions:
   * The general feeling of the other teams was that the Gazebo was the preferred simulation engine to use, but would like to drop the ROS dependency. So, the GroSim has been selected as a baseline starting point for the MSL Simulator. The idea is to strip ROS out of their simulator.
   * Additionally, the ball possession and scrum broker algorithms must be enhanced with respect to the current GroSim approach.
   * Because this is a bigger project and we will deviate quite a bit from the GroSim, instead of forking we decided to copy the simulator code and include it in a subfolder of this project.
-* **Noise Simulation**
-* **Different Robot Models**
 * **Sync/Realtime Simulation**
   * A realtime simulation is the simplest one to develop - server sends the groundtruth to the client and the client replies with their outputs as fast as they can.
   * A sync'ed simulation essentially pauses simulation waiting for the client to respond
@@ -26,6 +24,15 @@ Here's a summary of the most important conclusions:
   * Will use ProtoBuf for messages between server and client, since Gazebo already uses ProtoBuf internally
   * A TCP/IP link has been chosen to scale in the future to remote and sync'ed simulations
   * Single TCP port for all communications
+  * Make use of docker images to share agents between teams - no need for distributing source code, nor binaries + configuration files, etc. An opponent team only needs to provide a docker container that is able to communicate with the server and receive commands from the refbox.
+* **Robot Models**
+  * A default level of abstraction has been defined that should work for most teams generally.
+  * Four models initially considered: TRIANGULAR, SQUARE, CIRCULAR, KEEPER
+  * These models are not purely visual. The model sends also intention of interaction with the ball (then, a broker on the server decides which team has control of the ball)
+  * If a team wants to go deeper in the level of simulation with their robots, they can provide their model in a form of a Gazebo plugin that communicates with their Team adapter client extra information that was not included in the default models.
+* **Noise Simulation**
+  * The server communicates groundtruth (noise-free) data to the clients
+  * It is responsibility of the team to integrate similar noise levels as their robots have in their team adapters upon receiving this groundtruth info
 * **Sim Referee**
   * In a first stage, the idea is to reuse the current official Referee Box application - the RefBox2015
   * The RefBox2015 application should be able to receive commands from an automatic referee application
